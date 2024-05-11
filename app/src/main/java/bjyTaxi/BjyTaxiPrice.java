@@ -2,32 +2,46 @@ package bjyTaxi;
 
 public class BjyTaxiPrice {
 
-    private double pricePerMile = 0.8;
+    public static double pricePerMile = 0.8;
 
-    private double distanceLimit = 8;
+    public static double distanceLimit = 8;
 
-    private double waitingPerMin = 0.25;
+    public static double waitingPerMin = 0.25;
 
-    private double rate = 0.5;
+    public static double rate = 0.5;
 
 
-    public int getTaxiPrice(double distance, double waitingTime){
-        double price = 0;
-        double distancePrice = 0;
-        double waitingPrice = 0;
-        if(distance <= distanceLimit){
-            distancePrice = pricePerMile*distance + distancePrice;
-        }else {
-            distancePrice = pricePerMile*distanceLimit + (distance-distanceLimit)*(pricePerMile*rate+pricePerMile);
-        }
-        if(waitingTime!=0){
-            waitingPrice = waitingPrice + waitingTime * waitingPerMin;
-        }
+    public int getTaxiPrice(double distance, double waitingTime,double pricePerMile,double distanceLimit,double waitingPerMin ,double rate ){double price = 0;
+        double distancePrice = getDistancePrice(distance,distanceLimit,pricePerMile,rate);
+        double waitingPrice = getWaitingPrice(waitingTime,waitingPerMin);
         price = waitingPrice+ distancePrice;
         return (int) Math.round(price);
     }
 
+    public int getTaxiPrice(double distance, double waitingTime ){double price = 0;
+        double distancePrice = getDistancePrice(distance,distanceLimit,pricePerMile,rate);
+        double waitingPrice = getWaitingPrice(waitingTime,waitingPerMin);
+        price = waitingPrice+ distancePrice;
+        return (int) Math.round(price);
+    }
+
+    private double getWaitingPrice(double waitingTime, double waitingPerMin) {
+        if(waitingTime!=0){
+            return waitingTime * waitingPerMin;
+        }else {
+            return 0;
+        }
+    }
+
+    private double getDistancePrice(double distance, double distanceLimit, double pricePerMile, double rate) {
+        if(distance <= distanceLimit){
+            return pricePerMile*distance;
+        }else {
+            return pricePerMile*distanceLimit + (distance-distanceLimit)*(pricePerMile*rate+pricePerMile);
+        }
+    }
+
     public static void main(String[] args) {
-        System.out.println(new BjyTaxiPrice().getTaxiPrice(11,2));
+        System.out.println(new BjyTaxiPrice().getTaxiPrice(7.5,0,pricePerMile,distanceLimit,waitingPerMin,rate));
     }
 }
