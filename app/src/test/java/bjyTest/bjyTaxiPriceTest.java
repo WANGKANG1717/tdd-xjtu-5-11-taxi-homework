@@ -33,7 +33,7 @@ public class bjyTaxiPriceTest {
             }
         }
 
-        for(int i =0;i<8;i++){
+        for(int i =0;i<10;i++){
             list.get(i).setPrice(price[i]);
         }
         return  list;
@@ -48,6 +48,14 @@ public class bjyTaxiPriceTest {
             Assert.assertEquals("result wrong no: "+i+" mile is: "+useList.get(i).getMile()+ " time is : "+useList.get(i).getTime(),useList.get(i).getPrice(),price);
         }
 
+
+    }
+
+    @Test
+    public void test_time_2_mile_0(){
+        int price = 1;
+        BjyTaxiPrice bjyTaxiPrice = new BjyTaxiPrice();
+        Assert.assertEquals("result wrong ",price,bjyTaxiPrice.getTaxiPrice(0,2.0));
 
     }
 
