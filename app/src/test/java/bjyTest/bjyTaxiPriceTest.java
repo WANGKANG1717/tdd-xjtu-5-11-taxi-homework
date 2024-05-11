@@ -52,12 +52,48 @@ public class bjyTaxiPriceTest {
     }
 
     @Test
-    public void test_time_2_mile_0(){
-        int price = 1;
+    public void test_time_0_mile_7_5(){
+        int price = 6;
         BjyTaxiPrice bjyTaxiPrice = new BjyTaxiPrice();
-        Assert.assertEquals("result wrong ",price,bjyTaxiPrice.getTaxiPrice(0,2.0));
+        Assert.assertEquals("result wrong ",price,bjyTaxiPrice.getTaxiPrice(7.5,0));
 
     }
+
+    @Test
+    public void test_time_2_mile_7_5(){
+        int price = 7;
+        BjyTaxiPrice bjyTaxiPrice = new BjyTaxiPrice();
+        Assert.assertEquals("result wrong ",price,bjyTaxiPrice.getTaxiPrice(7.5,2.0));
+    }
+
+    @Test
+    public void test_time_0_mile_8(){
+        int price = 6;
+        BjyTaxiPrice bjyTaxiPrice = new BjyTaxiPrice();
+        Assert.assertEquals("result wrong ",price,bjyTaxiPrice.getTaxiPrice(8,0));
+    }
+
+    @Test
+    public void test_time_2_mile_8(){
+        int price = 7;
+        BjyTaxiPrice bjyTaxiPrice = new BjyTaxiPrice();
+        Assert.assertEquals("result wrong ",price,bjyTaxiPrice.getTaxiPrice(8,2.0));
+    }
+
+    @Test
+    public void test_time_0_mile_8_5(){
+        int price = 7;
+        BjyTaxiPrice bjyTaxiPrice = new BjyTaxiPrice();
+        Assert.assertEquals("result wrong ",price,bjyTaxiPrice.getTaxiPrice(8.5,0));
+    }
+
+    @Test
+    public void test_time_2_mile_8_5(){
+        int price = 8;
+        BjyTaxiPrice bjyTaxiPrice = new BjyTaxiPrice();
+        Assert.assertEquals("result wrong ",price,bjyTaxiPrice.getTaxiPrice(8.5,2));
+    }
+
 
 
 
