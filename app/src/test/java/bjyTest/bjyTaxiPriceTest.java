@@ -10,6 +10,6 @@ public class bjyTaxiPriceTest {
     @Test
     public void getTaxiPrice(){
         BjyTaxiPrice bjyTaxiPrice = new BjyTaxiPrice();
-        System.out.println(bjyTaxiPrice.getTaxiPrice(11.0,2.0));
+        System.out.println("price is :"+bjyTaxiPrice.getTaxiPrice(11.0,2.0));
     }
 }

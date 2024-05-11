@@ -23,7 +23,7 @@ public class BjyTaxiPrice {
         if(waitingTime!=0){
             waitingPrice = waitingPrice + waitingTime * waitingPerMin;
         }
-        price = waitingPrice+ distancePrice
+        price = waitingPrice+ distancePrice;
         return (int) Math.round(price);
     }
 
